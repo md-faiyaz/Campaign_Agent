@@ -15,85 +15,355 @@ st.set_page_config(
 # ── CSS ────────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Design tokens ─────────────────────────────────────────────────────── */
 :root {
-  --bg:#080b10; --surface:#0c1018; --card:#111820; --card2:#16202c;
-  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
-  --accent:#00e5ff; --ag:rgba(0,229,255,0.14);
-  --a2:#a78bfa; --a3:#f59e0b; --a4:#34d399; --a5:#f87171;
-  --text:#e2eaf5; --muted:#4a5568; --muted2:#718096; --r:12px; --rs:8px;
+  --bg:      #070b12;
+  --surface: #0c1220;
+  --card:    #111c2e;
+  --card2:   #162236;
+  --border:  rgba(255,255,255,0.09);
+  --border2: rgba(0,229,255,0.22);
+  --accent:  #00e5ff;
+  --accent2: #a78bfa;
+  --accent3: #f59e0b;
+  --green:   #34d399;
+  --red:     #f87171;
+  --ag:      rgba(0,229,255,0.12);
+  --text:    #f0f4ff;        /* bright white — primary text */
+  --text2:   #c8d4e8;        /* secondary text — still clearly readable */
+  --muted:   #8899aa;        /* tertiary / hints — visible on dark */
+  --r:12px; --rs:8px;
 }
+
+/* ── Global ────────────────────────────────────────────────────────────── */
 html,body,[data-testid="stAppViewContainer"]{
-  background:var(--bg)!important;color:var(--text)!important;
+  background:var(--bg)!important;
+  color:var(--text)!important;
   font-family:'Cabinet Grotesk',sans-serif!important;
 }
 [data-testid="stAppViewContainer"]{
   background-image:
-    linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px)!important;
-  background-size:56px 56px!important;
+    linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px)!important;
+  background-size:52px 52px!important;
 }
-[data-testid="stSidebar"]{background:var(--surface)!important;border-right:1px solid var(--border)!important;}
-[data-testid="stSidebar"] *{color:var(--text)!important;}
-.main .block-container{max-width:1360px!important;padding:1.5rem 2.2rem 5rem!important;}
-h1,h2,h3{font-family:'Cabinet Grotesk',sans-serif!important;color:var(--text)!important;}
-.stTextInput input,.stTextArea textarea{background:var(--card)!important;border:1px solid var(--border2)!important;border-radius:var(--r)!important;color:var(--text)!important;font-family:'Cabinet Grotesk',sans-serif!important;font-size:15px!important;padding:12px 16px!important;}
-.stTextArea textarea{font-family:'JetBrains Mono',monospace!important;font-size:13px!important;line-height:1.7!important;}
-.stTextInput input:focus,.stTextArea textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--ag)!important;}
-.stButton>button{background:linear-gradient(135deg,#00e5ff 0%,#0891b2 100%)!important;color:#030a0f!important;border:none!important;border-radius:var(--r)!important;font-family:'Cabinet Grotesk',sans-serif!important;font-weight:900!important;font-size:14px!important;padding:11px 28px!important;letter-spacing:.05em!important;box-shadow:0 0 28px rgba(0,229,255,.35)!important;transition:all .2s!important;}
-.stButton>button:hover{transform:translateY(-2px)!important;box-shadow:0 0 44px rgba(0,229,255,.55)!important;}
-.stButton>button:disabled{background:var(--border)!important;color:var(--muted)!important;box-shadow:none!important;transform:none!important;}
-.stDownloadButton>button{background:transparent!important;color:var(--accent)!important;border:1px solid var(--border2)!important;border-radius:var(--r)!important;font-family:'Cabinet Grotesk',sans-serif!important;font-weight:600!important;font-size:13px!important;padding:8px 18px!important;}
-.stDownloadButton>button:hover{background:var(--ag)!important;border-color:var(--accent)!important;}
-.stProgress>div>div{background:linear-gradient(90deg,var(--accent),var(--a2))!important;}
-.stSpinner>div{border-top-color:var(--accent)!important;}
-.stAlert{background:var(--card)!important;border-radius:var(--r)!important;border:1px solid var(--border2)!important;}
-hr{border-color:var(--border)!important;}
-.streamlit-expanderHeader{background:var(--card)!important;border:1px solid var(--border2)!important;border-radius:var(--r)!important;color:var(--text)!important;font-family:'Cabinet Grotesk',sans-serif!important;font-weight:700!important;font-size:15px!important;}
-.streamlit-expanderContent{background:var(--card2)!important;border:1px solid var(--border2)!important;border-top:none!important;border-radius:0 0 var(--r) var(--r)!important;}
-.streamlit-expanderContent *{color:var(--text)!important;}
-code,pre{background:#070a12!important;border:1px solid var(--border)!important;border-radius:6px!important;color:#6ee7b7!important;font-family:'JetBrains Mono',monospace!important;}
-.brand{display:flex;align-items:center;gap:10px;padding:12px 0 28px;}
-.brand-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#00e5ff,#0891b2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
-.brand-name{font-family:'Cabinet Grotesk',sans-serif;font-size:1.1rem;font-weight:900;color:var(--text);}
-.brand-name span{color:var(--accent);}
-.hero{padding:2rem 0 2.5rem;}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);border-radius:100px;padding:5px 14px;margin-bottom:1.3rem;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
-.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2s infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.hero-title{font-family:'Cabinet Grotesk',sans-serif;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:900;line-height:1.04;color:var(--text);margin:0;letter-spacing:-.025em;}
-.hero-accent{background:linear-gradient(135deg,#00e5ff 0%,#a78bfa 55%,#f59e0b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{font-size:.98rem;color:var(--muted2);margin-top:.9rem;max-width:600px;line-height:1.65;}
-.stag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,255,.07);color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid rgba(0,229,255,.18);margin-bottom:10px;}
-.stag::before{content:'//';opacity:.45;font-size:9px;}
-.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:12px 15px;margin-bottom:8px;display:flex;align-items:center;gap:11px;}
-.step-card.active{border-color:var(--accent);background:rgba(0,229,255,.05);}
-.step-card.done{border-color:var(--a4);background:rgba(52,211,153,.04);}
-.step-dot{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:'JetBrains Mono',monospace;}
-.step-dot.pending{background:var(--border2);color:var(--muted);}
-.step-dot.active{background:var(--accent);color:#030a0f;box-shadow:0 0 14px rgba(0,229,255,.45);}
-.step-dot.done{background:var(--a4);color:#030a0f;}
-.step-label{font-size:13px;font-weight:700;color:var(--text);}
-.step-meta{font-size:11px;color:var(--muted2);margin-top:1px;}
-.mcard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:20px 22px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;}
+* { color: inherit; }
+
+/* ── Sidebar ───────────────────────────────────────────────────────────── */
+[data-testid="stSidebar"]{
+  background:var(--surface)!important;
+  border-right:1px solid rgba(0,229,255,.15)!important;
+}
+[data-testid="stSidebar"] *{ color:var(--text)!important; }
+
+/* ── Main container ────────────────────────────────────────────────────── */
+.main .block-container{max-width:1360px!important;padding:1.5rem 2.4rem 5rem!important;}
+h1,h2,h3{ color:var(--text)!important; }
+
+/* ── Labels & captions ─────────────────────────────────────────────────── */
+label, .stTextInput label, .stFileUploader label,
+[data-testid="stFileUploaderDropzone"] *,
+p, span, div {
+  color: var(--text) !important;
+}
+.stTextInput label p,
+.stFileUploader label p,
+[data-testid="InputInstructions"],
+[data-testid="stFileUploaderDropzoneInstructions"] p,
+[data-testid="stFileUploaderDropzoneInstructions"] span {
+  color: var(--text2) !important;
+  font-size: 13px !important;
+}
+small, .stCaption, [data-testid="stCaptionContainer"] p {
+  color: var(--muted) !important;
+}
+
+/* ── Text inputs ───────────────────────────────────────────────────────── */
+.stTextInput input, .stTextArea textarea {
+  background: var(--card) !important;
+  border: 1.5px solid rgba(0,229,255,.30) !important;
+  border-radius: var(--r) !important;
+  color: var(--text) !important;
+  font-family: 'Cabinet Grotesk',sans-serif !important;
+  font-size: 15px !important;
+  padding: 12px 16px !important;
+}
+.stTextInput input::placeholder, .stTextArea textarea::placeholder {
+  color: var(--muted) !important;
+  opacity: 1 !important;
+}
+.stTextInput input:focus, .stTextArea textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--ag) !important;
+}
+
+/* ── File uploader ─────────────────────────────────────────────────────── */
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--card) !important;
+  border: 1.5px dashed rgba(0,229,255,.40) !important;
+  border-radius: var(--r) !important;
+}
+[data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--accent) !important;
+  background: rgba(0,229,255,.05) !important;
+}
+[data-testid="stFileUploaderDropzone"] button {
+  background: rgba(0,229,255,.12) !important;
+  color: var(--accent) !important;
+  border: 1px solid rgba(0,229,255,.35) !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] {
+  color: var(--text2) !important;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.stButton > button, .stFormSubmitButton > button {
+  background: linear-gradient(135deg,#00e5ff 0%,#0077cc 100%) !important;
+  color: #ffffff !important;           /* WHITE text — always readable */
+  border: none !important;
+  border-radius: var(--r) !important;
+  font-family: 'Cabinet Grotesk',sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 14px !important;
+  padding: 12px 28px !important;
+  letter-spacing: .06em !important;
+  box-shadow: 0 0 24px rgba(0,229,255,.40) !important;
+  transition: all .2s !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.4) !important;
+}
+.stButton > button:hover, .stFormSubmitButton > button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 40px rgba(0,229,255,.60) !important;
+}
+.stButton > button:disabled, .stFormSubmitButton > button:disabled {
+  background: rgba(255,255,255,.08) !important;
+  color: var(--muted) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+/* Download buttons */
+.stDownloadButton > button {
+  background: rgba(0,229,255,.08) !important;
+  color: var(--accent) !important;
+  border: 1px solid rgba(0,229,255,.30) !important;
+  border-radius: var(--r) !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 9px 20px !important;
+}
+.stDownloadButton > button:hover {
+  background: rgba(0,229,255,.18) !important;
+  border-color: var(--accent) !important;
+}
+
+/* ── Progress / spinner ────────────────────────────────────────────────── */
+.stProgress > div > div { background:linear-gradient(90deg,var(--accent),var(--accent2))!important; }
+.stSpinner > div { border-top-color:var(--accent)!important; }
+
+/* ── Alerts / messages ─────────────────────────────────────────────────── */
+.stAlert {
+  background: var(--card) !important;
+  border-radius: var(--r) !important;
+  border: 1px solid var(--border2) !important;
+}
+.stAlert p, .stAlert span { color: var(--text) !important; }
+
+/* ── Expanders ─────────────────────────────────────────────────────────── */
+.streamlit-expanderHeader {
+  background: var(--card) !important;
+  border: 1px solid rgba(0,229,255,.20) !important;
+  border-radius: var(--r) !important;
+  color: var(--text) !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+.streamlit-expanderContent {
+  background: var(--card2) !important;
+  border: 1px solid rgba(0,229,255,.14) !important;
+  border-top: none !important;
+  border-radius: 0 0 var(--r) var(--r) !important;
+}
+.streamlit-expanderContent * { color: var(--text) !important; }
+
+/* ── Code ──────────────────────────────────────────────────────────────── */
+code,pre {
+  background: #060a14 !important;
+  border: 1px solid rgba(0,229,255,.15) !important;
+  border-radius: 6px !important;
+  color: #6ee7b7 !important;
+  font-family: 'JetBrains Mono',monospace !important;
+}
+
+/* ── Sidebar brand ─────────────────────────────────────────────────────── */
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0 28px;}
+.brand-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#00e5ff,#0066cc);
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.brand-name{font-size:1.1rem;font-weight:900;color:var(--text)!important;}
+.brand-name span{color:var(--accent)!important;}
+
+/* ── Hero section ──────────────────────────────────────────────────────── */
+.hero{padding:2.2rem 0 2.8rem;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.28);
+  border-radius:100px;padding:6px 16px;margin-bottom:1.4rem;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent)!important;
+}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 8px var(--accent);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-title{
+  font-size:clamp(2.4rem,5vw,4rem);font-weight:900;line-height:1.05;
+  color:var(--text)!important;margin:0;letter-spacing:-.02em;
+}
+.hero-accent{
+  background:linear-gradient(135deg,#00e5ff 0%,#a78bfa 55%,#f59e0b 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:1rem;color:var(--text2)!important;
+  margin-top:1rem;max-width:620px;line-height:1.7;
+}
+
+/* ── Input section tag ─────────────────────────────────────────────────── */
+.stag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,229,255,.10);color:var(--accent)!important;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:5px 14px;border-radius:20px;
+  border:1px solid rgba(0,229,255,.25);margin-bottom:12px;
+}
+.stag::before{content:'//';opacity:.5;font-size:9px;margin-right:2px;}
+
+/* ── Optional context box ──────────────────────────────────────────────── */
+.ctx-box {
+  background: var(--card);
+  border: 1px solid rgba(0,229,255,.20);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.ctx-label {
+  font-family: 'JetBrains Mono',monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent) !important;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctx-label::before {
+  content: '';
+  width: 3px; height: 12px;
+  background: var(--accent);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* ── Topic input row ───────────────────────────────────────────────────── */
+.topic-box {
+  background: var(--card);
+  border: 1.5px solid rgba(0,229,255,.25);
+  border-radius: var(--r);
+  padding: 6px 8px 6px 16px;
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 4px;
+}
+
+/* ── Pipeline step cards ───────────────────────────────────────────────── */
+.step-card{
+  background:var(--card);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--rs);padding:12px 15px;margin-bottom:8px;
+  display:flex;align-items:center;gap:11px;
+  transition:border-color .2s;
+}
+.step-card.active{border-color:var(--accent);background:rgba(0,229,255,.06);}
+.step-card.done{border-color:var(--green);background:rgba(52,211,153,.05);}
+.step-dot{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+  font-family:'JetBrains Mono',monospace;
+}
+.step-dot.pending{background:rgba(255,255,255,.10);color:var(--muted)!important;}
+.step-dot.active{background:var(--accent);color:#000!important;box-shadow:0 0 14px rgba(0,229,255,.5);}
+.step-dot.done{background:var(--green);color:#000!important;}
+.step-label{font-size:13px;font-weight:700;color:var(--text)!important;}
+.step-meta{font-size:11px;color:var(--muted)!important;margin-top:2px;}
+
+/* ── Metric cards ──────────────────────────────────────────────────────── */
+.mcard{
+  background:var(--card);border:1px solid rgba(0,229,255,.18);
+  border-radius:var(--r);padding:20px 22px;
+  position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s;
+}
 .mcard:hover{border-color:var(--accent);transform:translateY(-2px);}
-.mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--mc,#00e5ff),transparent);}
-.mcard-label{font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
-.mcard-value{font-size:1.9rem;font-weight:900;color:var(--text);line-height:1;}
-.mcard-sub{font-size:12px;color:var(--muted2);margin-top:6px;}
-.mcard-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(52,211,153,.12);color:var(--a4);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-top:6px;font-family:'JetBrains Mono',monospace;}
-.mcard-badge.amber{background:rgba(245,158,11,.12);color:var(--a3);}
-.brief-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:28px 34px;max-height:680px;overflow-y:auto;line-height:1.75;}
+.mcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--mc,#00e5ff),transparent);
+}
+.mcard-label{font-size:11px;color:var(--muted)!important;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+.mcard-value{font-size:1.9rem;font-weight:900;color:var(--text)!important;line-height:1;}
+.mcard-sub{font-size:12px;color:var(--text2)!important;margin-top:6px;}
+.mcard-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(52,211,153,.15);color:var(--green)!important;
+  font-size:11px;font-weight:700;padding:3px 9px;
+  border-radius:5px;margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+.mcard-badge.amber{background:rgba(245,158,11,.15);color:var(--accent3)!important;}
+
+/* ── Campaign brief box ────────────────────────────────────────────────── */
+.brief-box{
+  background:var(--card);border:1px solid rgba(0,229,255,.18);
+  border-radius:var(--r);padding:28px 34px;
+  max-height:680px;overflow-y:auto;line-height:1.8;
+  color:var(--text)!important;
+}
+.brief-box *{color:var(--text)!important;}
 .brief-box::-webkit-scrollbar{width:5px;}
-.brief-box::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
-.div-label{display:flex;align-items:center;gap:12px;margin:28px 0 20px;color:var(--muted);font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;}
-.div-label::before,.div-label::after{content:'';flex:1;height:1px;background:var(--border);}
-.chart-hdr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
-.seg-row{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:16px 20px;margin-bottom:8px;}
-.seg-name{font-weight:700;font-size:14px;color:var(--text);margin-bottom:8px;}
-.seg-bar-bg{background:var(--border2);border-radius:4px;height:6px;margin-bottom:6px;}
-.seg-bar-fill{height:6px;border-radius:4px;}
-.seg-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted2);font-family:'JetBrains Mono',monospace;}
+.brief-box::-webkit-scrollbar-thumb{background:rgba(0,229,255,.25);border-radius:3px;}
+
+/* ── Section dividers ──────────────────────────────────────────────────── */
+.div-label{
+  display:flex;align-items:center;gap:12px;
+  margin:32px 0 22px;
+  color:var(--accent)!important;
+  font-size:10px;font-family:'JetBrains Mono',monospace;
+  letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+}
+.div-label::before,.div-label::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,229,255,.25),transparent);
+}
+
+/* ── Chart header ──────────────────────────────────────────────────────── */
+.chart-hdr{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--text2)!important;
+  margin-bottom:8px;font-family:'JetBrains Mono',monospace;
+}
+
+/* ── Horizontal rule ───────────────────────────────────────────────────── */
+hr{border-color:rgba(0,229,255,.12)!important;}
+
+/* ── Select / radio ────────────────────────────────────────────────────── */
+.stSelectbox > div > div {
+  background: var(--card) !important;
+  border-color: rgba(0,229,255,.25) !important;
+  color: var(--text) !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -136,6 +406,8 @@ def init_state():
         "pending_topic": "",      # holds submitted topic until pipeline consumes it
         "display_topic":  "",      # human-readable label (without JSON payload)
         "chat_messages":  [],      # Q&A chat history for the campaign analyst
+        "uploaded_document": "",   # raw text from user-uploaded docs
+        "reference_url":     "",   # company reference URL
     }.items():
         if k not in st.session_state:
             st.session_state[k] = v
@@ -283,7 +555,6 @@ def render_outputs():
 # ══════════════════════════════════════════════════════════════════════════════
 
 import json as _json_mod
-import streamlit.components.v1 as _components
 
 # ── System prompts ──────────────────────────────────────────────────────────────
 
@@ -311,305 +582,378 @@ For conversational or factual questions about the campaign, answer in plain conc
 """
 
 POSTER_SYSTEM_PROMPT = """
-You are a professional brand designer and copywriter. Given a marketing campaign brief, output ONLY a single valid JSON object — no markdown fences, no backticks, no explanation, no text before or after.
+You are a professional brand designer extracting poster content from real company data.
+You have been given actual company documents, marketing research, ad copy, and campaign briefs.
 
-The JSON must have exactly these fields:
+Your job: read ALL the provided data carefully and extract REAL, SPECIFIC information.
+Do NOT invent generic content. Use the actual company name, real product names, real differentiators,
+real statistics (like "70% regression automation", "200+ scenarios"), real URLs, real taglines.
+
+Output ONLY a single valid JSON object — no markdown, no backticks, nothing before { or after }.
+
 {
-  "product_name": "short brand name, 2-4 words max",
-  "tagline": "punchy 5-9 word tagline",
-  "headline": "bold 2-5 word headline, ALL CAPS style",
-  "subheadline": "one compelling sentence, max 12 words",
-  "body_copy": "2-3 punchy benefit lines, separated by \\n",
-  "cta": "call-to-action button text, 2-5 words",
-  "badge": "short badge like NEW or LIMITED OFFER or empty string",
-  "accent_color": "#hexcode — vibrant brand-appropriate color",
-  "bg_color": "#hexcode — deep/rich background that contrasts with accent",
-  "text_color": "#ffffff",
+  "company_name": "exact company name from the documents",
+  "product_name": "exact product/service name, 2-5 words",
+  "website": "company website URL from documents or empty string",
+  "tagline": "real tagline or slogan from documents, OR create one from actual content, 6-10 words",
+  "headline": "bold 2-5 word headline derived from the core value prop, ALL CAPS",
+  "subheadline": "one compelling sentence (max 14 words) from actual messaging",
+  "body_copy": "2-3 lines of real benefit copy from the documents, separated by \\n",
+  "cta": "call-to-action text, 2-5 words (e.g. the actual URL or action)",
+  "badge": "real badge like 'WORKSOFT PARTNER' or '#1 RATED' extracted from docs, or empty string",
+  "accent_color": "#hexcode matching the company brand color (e.g. orange for Qualesce = #E8501A)",
+  "bg_color": "#hexcode deep/rich background contrasting with accent",
   "style": "one of: tech | luxury | bold | minimal | vibrant",
-  "bullet_points": ["benefit 1 max 6 words", "benefit 2 max 6 words", "benefit 3 max 6 words"]
+  "bullet_points": [
+    "real differentiator 1 with colon — e.g. 'Rapid Discovery: flows to assets in minutes'",
+    "real differentiator 2 with colon — from actual key differentiators in docs",
+    "real differentiator 3 with colon — from actual key differentiators in docs",
+    "real differentiator 4 with colon — optional fourth point"
+  ],
+  "stats": [
+    ["value", "label"],
+    ["value", "label"],
+    ["value", "label"],
+    ["value", "label"]
+  ],
+  "applications": [
+    "real application 1 from documents",
+    "real application 2 from documents",
+    "real application 3 from documents",
+    "real application 4 from documents"
+  ],
+  "footer_text": "company website · tagline or contact info from documents"
 }
 
-Rules: keep all string values SHORT. body_copy max 3 lines. bullet_points exactly 3 items. Output raw JSON only — the very first character must be { and the last must be }.
+CRITICAL RULES:
+- company_name and product_name MUST come from the actual documents
+- bullet_points MUST be real differentiators, not generic ones
+- stats MUST be real numbers from the documents (look for percentages, counts, ratios)
+- If documents mention specific numbers (70%, 200+, 65%), USE THEM in stats
+- accent_color should reflect the company's actual brand (look for color clues in brand names, industry)
+- Output raw JSON only — first char must be {, last must be }
 """
 
-# ── Context builder ─────────────────────────────────────────────────────────────
+# ── Professional PDF Poster Generator ──────────────────────────────────────────
 
-def build_campaign_context():
-    so = st.session_state.step_outputs
-    parts = []
-    if so.get("market_research_summary"):
-        parts.append("=== MARKET RESEARCH ===\n" + so["market_research_summary"][:3000])
-    if so.get("key_messaging"):
-        parts.append("=== KEY MESSAGING ===\n" + so["key_messaging"][:2000])
-    if so.get("ad_copy_variations"):
-        parts.append("=== AD COPY ===\n" + so["ad_copy_variations"][:2000])
-    if st.session_state.final_brief:
-        parts.append("=== FINAL BRIEF ===\n" + st.session_state.final_brief[:3000])
-    return "\n\n".join(parts)
+import textwrap as _tw
 
-# ── Core Gemini caller ──────────────────────────────────────────────────────────
-
-def _gemini_call(system_text, user_text, history=None, max_tokens=1024, temperature=0.7):
-    import urllib.request, urllib.error
-    api_key = os.environ.get("GOOGLE_API_KEY", "").strip()
-    if not api_key:
-        return "⚠️ **GOOGLE_API_KEY not set.** Add it to your `.env` and restart."
-    contents = []
-    for msg in (history or []):
-        role = "model" if msg["role"] == "assistant" else "user"
-        text = msg.get("content", "")
-        if text:
-            contents.append({"role": role, "parts": [{"text": text}]})
-    contents.append({"role": "user", "parts": [{"text": user_text}]})
-    payload = {
-        "system_instruction": {"parts": [{"text": system_text}]},
-        "contents": contents,
-        "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature},
-    }
-    model = os.environ.get("GOOGLE_GENAI_MODEL", "gemini-2.5-flash")
-    url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
-           f"{model}:generateContent?key={api_key}")
-    req = urllib.request.Request(
-        url, data=_json_mod.dumps(payload).encode(),
-        headers={"Content-Type": "application/json"}, method="POST",
-    )
+def _hc(h, fallback="#888888"):
+    from reportlab.lib.colors import HexColor
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            result = _json_mod.loads(resp.read().decode())
-            candidates = result.get("candidates", [])
-            if not candidates:
-                return "⚠️ Gemini returned no candidates."
-            parts = candidates[0].get("content", {}).get("parts", [])
-            return "".join(p.get("text", "") for p in parts).strip()
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="ignore")
-        return f"⚠️ HTTP {e.code}: {body[:300]}"
-    except Exception as e:
-        return f"⚠️ Error: {e}"
-
-# ── Poster HTML generator ───────────────────────────────────────────────────────
-
-def _hex_to_rgb(h):
-    h = h.lstrip("#")
-    try:
-        return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+        return HexColor(h if h.startswith("#") else "#" + h)
     except Exception:
-        return (0, 229, 255)
+        return HexColor(fallback)
 
-def _render_poster_html(d):
-    style     = d.get("style", "tech")
-    accent    = d.get("accent_color", "#00e5ff")
-    bg        = d.get("bg_color", "#060d1a")
-    txt       = d.get("text_color", "#ffffff")
-    name      = d.get("product_name", "")
-    headline  = d.get("headline", "")
-    tagline   = d.get("tagline", "")
-    sub       = d.get("subheadline", "")
-    body      = d.get("body_copy", "").replace("\n", "<br>")
-    cta       = d.get("cta", "Learn More")
-    badge     = d.get("badge", "")
-    bullets   = d.get("bullet_points", [])
+def _make_poster_pdf(data: dict, output_path: str):
+    """Render professional A4-landscape PDF — high-contrast, print-safe colours."""
+    from reportlab.lib.pagesizes import landscape, A4
+    from reportlab.pdfgen import canvas as _canvas
+    from reportlab.lib.colors import white, black, HexColor
 
-    grad_map = {
-        "tech":    ("#0a1628", "#0d2040"),
-        "luxury":  ("#0d0a08", "#1a1208"),
-        "bold":    ("#0f0014", "#1a0028"),
-        "minimal": ("#f0f0f0", "#e0e0e0"),
-        "vibrant": ("#060620", "#0f0830"),
-    }
-    g1, g2 = grad_map.get(style, ("#0a1628", "#0d2040"))
-    if style == "minimal":
-        txt = "#111111"
+    W, H = landscape(A4)
 
-    ar, ag, ab = _hex_to_rgb(accent)
+    company  = data.get("company_name", data.get("product_name", "COMPANY"))
+    website  = data.get("website", "")
+    headline = data.get("headline", "AUTOMATE EVERYTHING").upper()
+    tagline  = data.get("tagline", "")
+    sub      = data.get("subheadline", "")
+    body_raw = data.get("body_copy", "").replace("\\n", "\n")
+    cta_text = data.get("cta", "LEARN MORE").upper()
+    badge    = data.get("badge", "")
+    bullets  = data.get("bullet_points", [])
+    stats    = data.get("stats", [])
+    apps     = data.get("applications", [])
+    footer   = data.get("footer_text", website or f"www.{company.lower().replace(' ','')}.com")
 
-    bullet_html = "".join(
-        f'<div class="bullet"><span class="bdot"></span><span>{b}</span></div>'
-        for b in bullets[:3]
-    )
-    badge_html = f'<div class="badge">{badge}</div>' if badge else ""
+    # ── Colour palette — ALL high contrast, WCAG AA or better ────────────────
+    accent_col  = _hc(data.get("accent_color", "#E8501A"))
+    bg_col      = _hc(data.get("bg_color", "#0F172A"))     # deep navy-black left panel
+    # Right panel: white background so all dark text pops
+    right_bg    = white
+    # Cards: crisp white with strong border
+    card_bg     = HexColor("#FFFFFF")
+    card_border = HexColor("#CBD5E1")
+    # Text on dark (left panel)
+    txt_white   = white                                     # headlines
+    txt_pale    = HexColor("#E2E8F0")                       # tagline, subheadline
+    txt_muted_l = HexColor("#CBD5E1")                       # body copy on dark
+    # Text on light (right panel)
+    txt_dark    = HexColor("#0F172A")                       # card titles — very dark
+    txt_body    = HexColor("#1E293B")                       # body text on white cards
+    txt_sub     = HexColor("#334155")                       # secondary body on white
+    # Section headers on white
+    section_hdr = HexColor("#0F172A")
+    # Stats bar: darkest navy for max contrast with white/accent text
+    stats_bg    = HexColor("#0A1628")
+    stats_val   = accent_col                                # big number — accent on dark
+    stats_lbl   = HexColor("#E2E8F0")                       # label — near-white on dark
+    # Apps section
+    apps_hdr    = HexColor("#1E40AF")                       # strong blue header
+    apps_txt    = HexColor("#1E293B")                       # dark text on white
+    # Accent colours for bullet card left bars (all vibrant, visible on white)
+    b_colors    = [accent_col, HexColor("#0369A1"), HexColor("#16A34A"),
+                   HexColor("#7C3AED"), HexColor("#D97706")]
+    # Footer
+    footer_col  = HexColor("#64748B")
+    copyright_c = HexColor("#94A3B8")
 
-    return f"""<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;700&display=swap');
-*{{margin:0;padding:0;box-sizing:border-box;}}
-html,body{{width:100%;height:100%;}}
-body{{
-  min-height:430px;
-  background:linear-gradient(140deg,{g1} 0%,{bg} 45%,{g2} 100%);
-  font-family:'Space Grotesk',sans-serif;
-  color:{txt};
-  overflow:hidden;
-  position:relative;
-}}
-.bg-grid{{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba({ar},{ag},{ab},0.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba({ar},{ag},{ab},0.04) 1px,transparent 1px);
-  background-size:44px 44px;
-  pointer-events:none;
-}}
-.glow1{{
-  position:absolute;top:-100px;right:-80px;
-  width:380px;height:380px;border-radius:50%;
-  background:radial-gradient(circle,rgba({ar},{ag},{ab},0.20) 0%,transparent 65%);
-  pointer-events:none;
-}}
-.glow2{{
-  position:absolute;bottom:-60px;left:-60px;
-  width:260px;height:260px;border-radius:50%;
-  background:radial-gradient(circle,rgba({ar},{ag},{ab},0.12) 0%,transparent 65%);
-  pointer-events:none;
-}}
-.poster{{
-  position:relative;z-index:2;
-  display:flex;flex-direction:column;
-  padding:36px 44px 32px;
-  min-height:430px;
-}}
-.topbar{{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:20px;
-}}
-.brand{{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:20px;letter-spacing:4px;
-  color:{accent};text-transform:uppercase;
-}}
-.badge{{
-  background:{accent};color:#000;
-  font-size:9px;font-weight:700;letter-spacing:2.5px;
-  padding:4px 14px;border-radius:20px;text-transform:uppercase;
-}}
-.divider{{
-  height:2px;
-  background:linear-gradient(90deg,{accent},rgba({ar},{ag},{ab},0.25),transparent);
-  border-radius:2px;margin-bottom:26px;
-}}
-.hero{{display:flex;gap:36px;align-items:flex-start;flex:1;}}
-.left{{flex:1;min-width:0;}}
-.right{{
-  width:190px;flex-shrink:0;
-  display:flex;flex-direction:column;gap:10px;
-  padding-top:4px;
-}}
-.headline{{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:52px;line-height:0.93;
-  letter-spacing:1.5px;
-  color:{txt};text-transform:uppercase;
-  margin-bottom:10px;
-}}
-.hl-accent{{color:{accent};}}
-.sub{{
-  font-size:14px;font-weight:600;
-  color:rgba({ar},{ag},{ab},1);
-  margin-bottom:10px;
-  line-height:1.45;letter-spacing:0.2px;
-}}
-.tagline{{
-  font-size:11.5px;font-weight:400;font-style:italic;
-  color:rgba(255,255,255,0.45);
-  margin-bottom:18px;letter-spacing:0.6px;
-}}
-.body{{
-  font-size:12.5px;line-height:1.7;
-  color:rgba(255,255,255,0.65);
-  margin-bottom:22px;max-width:310px;
-}}
-.cta{{
-  display:inline-block;
-  background:{accent};color:#000;
-  font-family:'Space Grotesk',sans-serif;
-  font-size:11.5px;font-weight:700;
-  letter-spacing:1.8px;text-transform:uppercase;
-  padding:11px 26px;border-radius:6px;
-  box-shadow:0 0 24px rgba({ar},{ag},{ab},0.50);
-}}
-.panel-lbl{{
-  font-size:9px;font-weight:600;letter-spacing:2.5px;
-  text-transform:uppercase;color:rgba(255,255,255,0.3);
-  margin-bottom:8px;
-}}
-.bullet{{
-  display:flex;align-items:center;gap:9px;
-  font-size:11.5px;font-weight:500;
-  color:rgba(255,255,255,0.82);
-  padding:8px 12px;
-  background:rgba({ar},{ag},{ab},0.08);
-  border:1px solid rgba({ar},{ag},{ab},0.22);
-  border-radius:8px;
-  line-height:1.3;
-}}
-.bdot{{
-  width:6px;height:6px;border-radius:50%;
-  background:{accent};flex-shrink:0;
-  box-shadow:0 0 7px rgba({ar},{ag},{ab},0.9);
-}}
-.foot{{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-top:24px;padding-top:14px;
-  border-top:1px solid rgba({ar},{ag},{ab},0.14);
-}}
-.foot-l{{font-size:10.5px;color:rgba(255,255,255,0.28);letter-spacing:0.4px;}}
-.foot-r{{font-size:10.5px;font-weight:700;color:rgba({ar},{ag},{ab},0.55);letter-spacing:1.2px;text-transform:uppercase;}}
-</style>
-</head>
-<body>
-<div class="bg-grid"></div>
-<div class="glow1"></div>
-<div class="glow2"></div>
-<div class="poster">
-  <div class="topbar">
-    <div class="brand">{name}</div>
-    {badge_html}
-  </div>
-  <div class="divider"></div>
-  <div class="hero">
-    <div class="left">
-      <div class="headline">{headline}</div>
-      <div class="sub">{sub}</div>
-      <div class="tagline">"{tagline}"</div>
-      <div class="body">{body}</div>
-      <div class="cta">{cta} &rarr;</div>
-    </div>
-    <div class="right">
-      <div class="panel-lbl">Key Benefits</div>
-      {bullet_html}
-    </div>
-  </div>
-  <div class="foot">
-    <div class="foot-l">{name} &middot; Campaign Creative</div>
-    <div class="foot-r">&#9733; Professional Grade</div>
-  </div>
-</div>
-</body>
-</html>"""
+    c = _canvas.Canvas(output_path, pagesize=landscape(A4))
+    c.setTitle(f"{company} — Campaign Poster")
+    c.setAuthor("Campaign Studio")
 
-def generate_poster(user_prompt):
-    ctx = build_campaign_context()
+    LEFT_W  = W * 0.395
+    STATS_H = 82
+
+    # ── BACKGROUND ──────────────────────────────────────────────────────────
+    # Right panel: clean white
+    c.setFillColor(right_bg); c.rect(0, 0, W, H, fill=1, stroke=0)
+    # Left panel: deep bg_col
+    c.setFillColor(bg_col);   c.rect(0, 0, LEFT_W, H, fill=1, stroke=0)
+
+    # Subtle geometric on left — slightly lighter shade, not invisible
+    c.saveState()
+    c.setFillColor(white); c.setFillAlpha(0.06)
+    p = c.beginPath(); p.moveTo(0, H*0.52); p.lineTo(LEFT_W*0.92, H); p.lineTo(0, H); p.close()
+    c.drawPath(p, fill=1, stroke=0); c.restoreState()
+
+    c.saveState()
+    c.setFillColor(accent_col); c.setFillAlpha(0.15)
+    p = c.beginPath(); p.moveTo(0,0); p.lineTo(LEFT_W*0.6,0); p.lineTo(0,H*0.26); p.close()
+    c.drawPath(p, fill=1, stroke=0); c.restoreState()
+
+    # Concentric circles — decorative, visible
+    c.saveState()
+    c.setStrokeColor(accent_col); c.setStrokeAlpha(0.12); c.setLineWidth(1)
+    for i in range(6): c.circle(W-60, H-60, 22+i*24, fill=0, stroke=1)
+    c.restoreState()
+
+    # Top accent stripe (solid, bold)
+    c.setFillColor(accent_col); c.rect(0, H-6, W, 6, fill=1, stroke=0)
+
+    # Outer border — accent colour, visible
+    c.setStrokeColor(accent_col); c.setLineWidth(1.5)
+    c.rect(3, 3, W-6, H-9, fill=0, stroke=1)
+
+    # ── LEFT PANEL ───────────────────────────────────────────────────────────
+    lx  = 32
+    lrx = LEFT_W - 24
+    ly  = H - 6
+
+    # Brand name — accent, bold, large enough to read
+    c.setFillColor(accent_col); c.setFont("Helvetica-Bold", 12)
+    c.drawString(lx, ly - 26, company.upper())
+    c.setStrokeColor(accent_col); c.setLineWidth(2)
+    c.line(lx, ly - 32, lrx, ly - 32)
+
+    # Headline — pure white, max size
+    hl_sz = 36 if len(headline) > 18 else 42
+    c.setFillColor(txt_white); c.setFont("Helvetica-Bold", hl_sz)
+    hl_chars = max(8, int((LEFT_W - lx - 24) / (hl_sz * 0.58)))
+    hl_lines = _tw.wrap(headline, hl_chars) or [headline]
+    hl_y = ly - 78
+    for hl in hl_lines[:3]:
+        c.drawString(lx, hl_y, hl); hl_y -= hl_sz + 5
+
+    # Tagline — #E2E8F0 (near-white), clearly readable on dark
+    c.setFillColor(txt_pale); c.setFont("Helvetica", 11.5)
+    tg_chars = max(10, int((LEFT_W - lx - 24) / 5.8))
+    for tl in _tw.wrap(tagline, tg_chars)[:2]:
+        c.drawString(lx, hl_y - 4, tl); hl_y -= 16
+
+    # Divider — slightly visible on dark bg
+    hl_y -= 10
+    c.setStrokeColor(HexColor("#334155")); c.setLineWidth(1)
+    c.line(lx, hl_y, lrx, hl_y); hl_y -= 16
+
+    # Subheadline — white italic, clearly visible
+    if sub:
+        c.setFillColor(txt_white); c.setFont("Helvetica-BoldOblique", 10)
+        for sl in _tw.wrap(sub, max(10, int((LEFT_W-lx-24)/5.1)))[:2]:
+            c.drawString(lx, hl_y, sl); hl_y -= 15
+        hl_y -= 5
+
+    # Body copy — #CBD5E1 (light grey-white), clearly legible on dark bg
+    if body_raw.strip():
+        c.setFillColor(txt_muted_l); c.setFont("Helvetica", 9)
+        bc_chars = max(10, int((LEFT_W - lx - 24) / 4.65))
+        for para in body_raw.split("\n")[:3]:
+            for bl in _tw.wrap(para.strip(), bc_chars)[:2]:
+                if hl_y < 118: break
+                c.drawString(lx, hl_y, bl); hl_y -= 13
+
+    # CTA button — accent fill, WHITE text (max contrast)
+    btn_y = 70; btn_w = lrx - lx; btn_h = 30
+    c.setFillColor(accent_col); c.roundRect(lx, btn_y, btn_w, btn_h, 5, fill=1, stroke=0)
+    # White text on accent button — always readable
+    c.setFillColor(white); c.setFont("Helvetica-Bold", 10)
+    cw = c.stringWidth(cta_text, "Helvetica-Bold", 10)
+    c.drawString(lx + (btn_w - cw)/2, btn_y + 10, cta_text)
+
+    # Badge — yellow bg, black text — high contrast
+    if badge:
+        bw = c.stringWidth(badge.upper(), "Helvetica-Bold", 8) + 18
+        c.setFillColor(HexColor("#FCD34D"))
+        c.roundRect(lx, btn_y + btn_h + 9, bw, 18, 4, fill=1, stroke=0)
+        c.setFillColor(HexColor("#1A1A1A")); c.setFont("Helvetica-Bold", 8)
+        c.drawString(lx + 9, btn_y + btn_h + 14, badge.upper())
+
+    # Footer — lighter grey, readable on dark
+    c.setFillColor(footer_col); c.setFont("Helvetica", 7.5)
+    c.drawString(lx, 28, footer[:52])
+    c.setFillColor(copyright_c); c.setFont("Helvetica", 7)
+    c.drawString(lx, 17, "© Campaign Studio — All Rights Reserved")
+
+    # ── RIGHT PANEL ──────────────────────────────────────────────────────────
+    rx  = LEFT_W + 28
+    rx2 = W - 24
+    rw  = rx2 - rx
+
+    # Section header — very dark on white bg
+    kd_y = H - 6 - 22
+    c.setFillColor(section_hdr); c.setFont("Helvetica-Bold", 8.5)
+    c.drawString(rx, kd_y, "KEY DIFFERENTIATORS")
+    c.setStrokeColor(accent_col); c.setLineWidth(2.5)
+    c.line(rx, kd_y - 5, rx + 175, kd_y - 5)
+
+    # Bullet cards — white bg, strong dark text, vivid left bar
+    b_y    = kd_y - 22
+    icons  = ["▶", "◆", "●", "★", "■"]
+    for i, bullet in enumerate(bullets[:5]):
+        bc        = b_colors[i % len(b_colors)]
+        bchars    = max(10, int(rw / 5.0) - 3)
+        has_colon = ":" in bullet
+        if has_colon:
+            title, rest = bullet.split(":", 1)
+            rest_lines  = _tw.wrap(rest.strip(), bchars)[:2]
+            card_h = 16 + len(rest_lines) * 12 + 10
+        else:
+            blines = _tw.wrap(bullet, bchars)
+            card_h = 16 + (len(blines) - 1) * 12 + 10
+        if b_y - card_h < STATS_H + 58: break
+
+        # Card: white fill, light grey border — stands out on white page
+        c.setFillColor(card_bg)
+        c.roundRect(rx, b_y - card_h, rw, card_h, 5, fill=1, stroke=0)
+        c.setStrokeColor(card_border); c.setLineWidth(0.8)
+        c.roundRect(rx, b_y - card_h, rw, card_h, 5, fill=0, stroke=1)
+        # Vivid left accent bar
+        c.setFillColor(bc); c.rect(rx, b_y - card_h, 4, card_h, fill=1, stroke=0)
+        # Icon in accent colour
+        c.setFillColor(bc); c.setFont("Helvetica-Bold", 9)
+        c.drawString(rx + 10, b_y - 14, icons[i % len(icons)])
+
+        text_x = rx + 24
+        if has_colon:
+            # Bold dark title
+            c.setFillColor(txt_dark); c.setFont("Helvetica-Bold", 8.5)
+            c.drawString(text_x, b_y - 12, title.strip() + ":")
+            # Darker body text — #1E293B not grey
+            c.setFillColor(txt_body); c.setFont("Helvetica", 8.5)
+            ry2 = b_y - 25
+            for rl in _tw.wrap(rest.strip(), bchars)[:2]:
+                c.drawString(text_x, ry2, rl); ry2 -= 12
+        else:
+            c.setFillColor(txt_body); c.setFont("Helvetica", 8.5)
+            ty = b_y - 12
+            for bl in _tw.wrap(bullet, bchars)[:2]:
+                c.drawString(text_x, ty, bl); ty -= 12
+        b_y -= card_h + 6
+
+    # Applications section — strong blue header, dark body text
+    apps_top = b_y - 10
+    if apps_top > STATS_H + 58 and apps:
+        c.setFillColor(apps_hdr); c.setFont("Helvetica-Bold", 8.5)
+        c.drawString(rx, apps_top, "COMMON BUSINESS APPLICATIONS")
+        c.setStrokeColor(apps_hdr); c.setLineWidth(2)
+        c.line(rx, apps_top - 5, rx + 215, apps_top - 5)
+        app_y = apps_top - 20
+        for app in apps[:4]:
+            if app_y < STATS_H + 12: break
+            # Solid filled circle bullet
+            c.setFillColor(HexColor("#0369A1"))
+            c.circle(rx + 6, app_y + 3.5, 3.5, fill=1, stroke=0)
+            c.setFillColor(apps_txt); c.setFont("Helvetica", 8.5)
+            for al in _tw.wrap(app, max(10, int(rw / 4.8)))[:1]:
+                c.drawString(rx + 16, app_y, al)
+            app_y -= 16
+
+    # ── STATS BAR ────────────────────────────────────────────────────────────
+    # Deep navy bg so accent and white labels pop
+    c.setFillColor(stats_bg); c.rect(LEFT_W, 0, W - LEFT_W, STATS_H, fill=1, stroke=0)
+    # Bold accent rule above stats
+    c.setFillColor(accent_col); c.rect(LEFT_W, STATS_H - 2, W - LEFT_W, 3, fill=1, stroke=0)
+
+    if not stats or len(stats) < 2:
+        stats = [["70%","Regression Automation"],["200+","Automated Scenarios"],
+                 ["65%","Scenario Reuse"],["4×","Faster Releases"]]
+    display_stats = stats[:4]
+    sw = (W - LEFT_W) / max(len(display_stats), 1)
+    for i, stat in enumerate(display_stats):
+        val = str(stat[0]) if len(stat) > 0 else ""
+        lbl = str(stat[1]) if len(stat) > 1 else ""
+        sx  = LEFT_W + i * sw + sw / 2
+        # Big accent-coloured number
+        c.setFillColor(stats_val); c.setFont("Helvetica-Bold", 22)
+        vw = c.stringWidth(val, "Helvetica-Bold", 22)
+        c.drawString(sx - vw/2, STATS_H - 36, val)
+        # White label — not pale blue
+        c.setFillColor(stats_lbl); c.setFont("Helvetica", 8)
+        lw = c.stringWidth(lbl, "Helvetica", 8)
+        c.drawString(sx - lw/2, STATS_H - 50, lbl)
+        if i < len(display_stats) - 1:
+            c.setStrokeColor(HexColor("#1E3A5F")); c.setLineWidth(0.8)
+            c.line(LEFT_W + (i+1)*sw, 10, LEFT_W + (i+1)*sw, STATS_H - 10)
+
+    # Panel divider — visible rule between left and right
+    c.setStrokeColor(accent_col); c.setLineWidth(2)
+    c.line(LEFT_W, 0, LEFT_W, H)
+
+    c.save()
+
+
+def generate_poster_pdf(user_prompt: str, output_path: str) -> tuple:
+    """
+    1. Send full company context (docs + URL + research + brief) to Gemini
+    2. Extract real company-specific JSON
+    3. Render professional PDF
+    Returns (poster_data_dict, error_string)
+    """
+    ctx       = build_campaign_context()
+    topic     = st.session_state.get("topic", "")
+    ref_url   = st.session_state.get("reference_url", "")
+
     user_text = (
-        f"User request: {user_prompt}\n\n"
-        f"Campaign context:\n{ctx[:4000]}\n\n"
-        "Output ONLY the JSON object. No markdown fences, no extra text."
+        f"Campaign topic: {topic}\n"
+        + (f"Company website: {ref_url}\n" if ref_url else "")
+        + f"\nUser poster request: {user_prompt}\n\n"
+        f"=== FULL COMPANY DATA (use this as your PRIMARY source) ===\n"
+        f"{ctx[:5000]}\n\n"
+        "Read all of the above carefully. Extract REAL company name, REAL differentiators, "
+        "REAL stats, REAL URLs. Output ONLY the JSON object — nothing else."
     )
-    raw = _gemini_call(POSTER_SYSTEM_PROMPT, user_text, max_tokens=2048, temperature=0.55)
-    # Strip markdown fences if Gemini wraps in ```json ... ```
+    raw   = _gemini_call(POSTER_SYSTEM_PROMPT, user_text, max_tokens=2048, temperature=0.4)
     clean = re.sub(r"```[a-z]*\n?", "", raw.strip())
     clean = re.sub(r"```", "", clean).strip()
-    # Extract the first {...} JSON block if there's surrounding text
-    m = re.search(r"\{[\s\S]+\}", clean)
+    m     = re.search(r"\{[\s\S]+\}", clean)
     if m:
         clean = m.group(0)
     try:
-        data = _json_mod.loads(clean)
-        return data, ""
+        poster_data = _json_mod.loads(clean)
     except Exception as ex:
-        return None, f"Could not parse poster JSON ({ex}):\n{raw[:400]}"
+        return None, f"Could not parse poster JSON ({ex}):\n{raw[:500]}"
+
+    # Ensure stats are in correct format [[val, label], ...]
+    raw_stats = poster_data.get("stats", [])
+    if raw_stats and isinstance(raw_stats[0], dict):
+        poster_data["stats"] = [[s.get("value",""), s.get("label","")] for s in raw_stats]
+
+    try:
+        _make_poster_pdf(poster_data, output_path)
+        return poster_data, ""
+    except Exception as ex:
+        import traceback
+        return None, f"PDF render error: {ex}\n{traceback.format_exc()[-600:]}"
 
 # ── Main analyst caller ─────────────────────────────────────────────────────────
 
@@ -641,15 +985,15 @@ def render_chat_panel():
 
     st.markdown("<div class='div-label'>Campaign Studio</div>", unsafe_allow_html=True)
     st.markdown("""
-    <div style='background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.18);
-    border-radius:12px;padding:16px 20px;margin-bottom:20px;'>
-      <div style='font-size:13px;color:#e2eaf5;font-weight:700;margin-bottom:8px;'>
+    <div style='background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.28);
+    border-radius:12px;padding:18px 22px;margin-bottom:20px;'>
+      <div style='font-size:14px;color:#f0f4ff;font-weight:800;margin-bottom:10px;letter-spacing:.01em;'>
         💬 Generate content or design a campaign poster
       </div>
-      <div style='font-size:12px;color:#718096;font-family:JetBrains Mono,monospace;line-height:2;'>
-        <span style='color:#00e5ff;font-weight:600;'>🎨 Poster</span>&nbsp;&nbsp;→&nbsp;&nbsp;"Generate a campaign poster" &middot; "Design a banner"<br>
-        <span style='color:#a78bfa;font-weight:600;'>✍️ Content</span>&nbsp;&nbsp;→&nbsp;&nbsp;"Write a LinkedIn post" &middot; "Draft an email" &middot; "Create an SMS blast"<br>
-        <span style='color:#34d399;font-weight:600;'>🔍 Analysis</span>&nbsp;&nbsp;→&nbsp;&nbsp;"Summarise value props" &middot; "Who is the target audience?"
+      <div style='font-size:12px;color:#c8d4e8;font-family:JetBrains Mono,monospace;line-height:2.2;'>
+        <span style='color:#00e5ff;font-weight:700;'>🎨 Poster</span>&nbsp;&nbsp;→&nbsp;&nbsp;"Generate a campaign poster" &middot; "Design a banner for this product"<br>
+        <span style='color:#a78bfa;font-weight:700;'>✍️ Content</span>&nbsp;&nbsp;→&nbsp;&nbsp;"Write a LinkedIn post" &middot; "Draft an email campaign" &middot; "Create SMS blast"<br>
+        <span style='color:#34d399;font-weight:700;'>🔍 Analysis</span>&nbsp;&nbsp;→&nbsp;&nbsp;"Summarise value props" &middot; "Who is our target audience?"
       </div>
     </div>
     """, unsafe_allow_html=True)
@@ -658,57 +1002,86 @@ def render_chat_panel():
     for i, msg in enumerate(st.session_state.chat_messages):
         if msg["role"] == "user":
             st.markdown(
-                f"<div style='background:#16202c;border:1px solid rgba(255,255,255,0.07);"
-                f"border-radius:10px;padding:12px 16px;margin-bottom:12px;'>"
-                f"<div style='font-size:9.5px;color:#4a5568;font-family:JetBrains Mono,monospace;"
-                f"letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px;'>You</div>"
-                f"<div style='font-size:14px;color:#e2eaf5;'>{msg['content']}</div>"
+                f"<div style='background:#1a2540;border:1px solid rgba(0,229,255,.20);"
+                f"border-radius:10px;padding:13px 18px;margin-bottom:12px;'>"
+                f"<div style='font-size:9px;color:#00e5ff;font-family:JetBrains Mono,monospace;"
+                f"letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px;font-weight:700;'>You</div>"
+                f"<div style='font-size:14px;color:#f0f4ff;line-height:1.6;'>{msg['content']}</div>"
                 f"</div>",
                 unsafe_allow_html=True,
             )
         elif msg.get("type") == "poster":
-            # Poster card
+            # ── Poster card ────────────────────────────────────────────────
+            d = msg.get("poster_data", {})
+            accent_disp = d.get("accent_color", "#E8501A")
             st.markdown(
                 "<div style='background:rgba(0,229,255,.025);border:1px solid rgba(0,229,255,.20);"
-                "border-radius:14px;padding:18px 20px;margin-bottom:12px;'>",
+                "border-radius:14px;padding:18px 22px;margin-bottom:12px;'>",
                 unsafe_allow_html=True,
             )
             st.markdown(
                 "<div style='font-size:9.5px;color:#00e5ff;font-family:JetBrains Mono,monospace;"
-                "letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;'>"
-                "🎨 Campaign Poster</div>",
+                "letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;'>"
+                "🎨 Campaign Poster — Professional PDF</div>",
                 unsafe_allow_html=True,
             )
-            if msg.get("poster_html"):
-                _components.html(msg["poster_html"], height=465, scrolling=False)
+            # Preview card showing real extracted content
+            st.markdown(
+                f"<div style='background:#0d1520;border-left:4px solid {accent_disp};"
+                f"border-radius:8px;padding:16px 20px;margin-bottom:14px;'>"
+                f"<div style='font-size:11px;color:#4a5568;font-family:JetBrains Mono,monospace;"
+                f"text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;'>"
+                f"{d.get('company_name','')} · {d.get('style','').upper()} style</div>"
+                f"<div style='font-size:22px;font-weight:900;color:#e2eaf5;letter-spacing:1px;"
+                f"margin-bottom:6px;'>{d.get('headline','')}</div>"
+                f"<div style='font-size:13px;color:{accent_disp};font-weight:600;"
+                f"margin-bottom:6px;'>{d.get('subheadline','')}</div>"
+                f"<div style='font-size:11.5px;color:#718096;font-style:italic;"
+                f"margin-bottom:12px;'>\"{d.get('tagline','')}\"</div>"
+                + "".join(
+                    f"<div style='font-size:11px;color:#a0aec0;margin-bottom:3px;'>"
+                    f"<span style='color:{accent_disp};margin-right:6px;'>▶</span>{b}</div>"
+                    for b in d.get("bullet_points", [])[:4]
+                )
+                + f"<div style='margin-top:12px;'>"
+                f"<span style='background:{accent_disp};color:#000;font-size:10px;"
+                f"font-weight:700;padding:5px 14px;border-radius:4px;"
+                f"letter-spacing:1px;'>{d.get('cta','').upper()}</span>"
+                + (f"&nbsp;&nbsp;<span style='background:#F6E05E;color:#000;font-size:9px;"
+                   f"font-weight:700;padding:3px 10px;border-radius:10px;"
+                   f"letter-spacing:1px;'>{d.get('badge','').upper()}</span>"
+                   if d.get("badge") else "")
+                + "</div></div>",
+                unsafe_allow_html=True,
+            )
             if msg.get("meta"):
                 st.markdown(
-                    f"<div style='margin-top:10px;font-size:12px;color:#4a5568;"
-                    f"font-family:JetBrains Mono,monospace;'>{msg['meta']}</div>",
+                    f"<div style='font-size:11.5px;color:#4a5568;"
+                    f"font-family:JetBrains Mono,monospace;margin-bottom:10px;'>{msg['meta']}</div>",
                     unsafe_allow_html=True,
                 )
-            if msg.get("poster_html"):
+            if msg.get("poster_pdf_bytes"):
                 slug = st.session_state.topic[:20].replace(" ", "_")
                 st.download_button(
-                    "⬇ Download Poster (HTML)",
-                    data=msg["poster_html"],
-                    file_name=f"poster_{slug}.html",
-                    mime="text/html",
-                    key=f"dl_poster_{i}",
+                    "⬇ Download Poster PDF (A4 Landscape — Print Ready)",
+                    data=msg["poster_pdf_bytes"],
+                    file_name=f"campaign_poster_{slug}.pdf",
+                    mime="application/pdf",
+                    key=f"dl_poster_pdf_{i}",
                 )
             st.markdown("</div>", unsafe_allow_html=True)
 
         else:
             # Regular text / content message
             st.markdown(
-                "<div style='background:rgba(167,139,250,.03);border:1px solid rgba(167,139,250,.14);"
-                "border-radius:10px;padding:14px 18px;margin-bottom:12px;'>",
+                "<div style='background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.28);"
+                "border-radius:10px;padding:16px 20px;margin-bottom:12px;'>",
                 unsafe_allow_html=True,
             )
             st.markdown(
-                "<div style='font-size:9.5px;color:#a78bfa;font-family:JetBrains Mono,monospace;"
-                "letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;'>"
-                "Assistant</div>",
+                "<div style='font-size:9px;color:#a78bfa;font-family:JetBrains Mono,monospace;"
+                "letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;font-weight:700;'>"
+                "✦ Assistant</div>",
                 unsafe_allow_html=True,
             )
             st.markdown(msg.get("content", ""))
@@ -732,23 +1105,33 @@ def render_chat_panel():
             st.session_state.chat_messages.append({"role": "user", "content": q})
 
             if _is_poster_request(q):
-                with st.spinner("🎨 Designing your poster…"):
-                    poster_data, err = generate_poster(q)
+                with st.spinner("🎨 Generating company-specific PDF poster from your campaign data…"):
+                    import tempfile, os as _os2
+                    _tmp_pdf = tempfile.mktemp(suffix=".pdf")
+                    poster_data, err = generate_poster_pdf(q, _tmp_pdf)
                 if err or not poster_data:
                     st.session_state.chat_messages.append({
                         "role": "assistant", "type": "text",
                         "content": f"⚠️ Poster generation failed. {err}",
                     })
                 else:
-                    html_out = _render_poster_html(poster_data)
+                    with open(_tmp_pdf, "rb") as _f:
+                        _pdf_bytes = _f.read()
+                    try:
+                        _os2.remove(_tmp_pdf)
+                    except Exception:
+                        pass
+                    _co = poster_data.get("company_name", poster_data.get("product_name",""))
                     st.session_state.chat_messages.append({
                         "role": "assistant",
                         "type": "poster",
-                        "poster_html": html_out,
+                        "poster_data": poster_data,
+                        "poster_pdf_bytes": _pdf_bytes,
                         "meta": (
+                            f"<b>{_co}</b> &nbsp;·&nbsp; "
                             f"Style: {poster_data.get('style','').upper()} &nbsp;·&nbsp; "
                             f"Accent: {poster_data.get('accent_color','')} &nbsp;·&nbsp; "
-                            f"Download HTML to use across your campaigns."
+                            f"A4 Landscape · Print-ready PDF"
                         ),
                     })
             else:
@@ -779,8 +1162,8 @@ st.markdown("""
     <span class="hero-accent">Intelligence Studio</span>
   </p>
   <p class="hero-sub">
-    Generate a complete data-driven campaign — real-time market research, dynamic analytics
-    charts extracted live from AI agent output, messaging strategy, ad copy, and a final brief.
+    Generate a complete, data-driven campaign brief — powered by real-time market research,
+    AI-driven messaging strategy, ad copy, and a professional downloadable poster.
   </p>
 </div>""", unsafe_allow_html=True)
 
@@ -793,11 +1176,10 @@ st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
 
 # ── Optional context: document upload + reference URL (outside form) ───────────
 st.markdown(
-    "<div style='font-size:12px;font-family:JetBrains Mono,monospace;"
-    "text-transform:uppercase;letter-spacing:.12em;color:#4a5568;"
-    "margin-bottom:6px'>Optional Context</div>",
+    "<div class='ctx-label'>Optional Context</div>",
     unsafe_allow_html=True,
 )
+st.markdown("<div class='ctx-box'>", unsafe_allow_html=True)
 _col_up, _col_url = st.columns([1, 1], gap="medium")
 with _col_up:
     _uploaded_files = st.file_uploader(
@@ -813,7 +1195,8 @@ with _col_url:
         key=f"ref_url_{st.session_state.input_key}",
     )
 
-st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+st.markdown("</div>", unsafe_allow_html=True)
+st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 
 # Use a form so pressing Enter also submits
 with st.form(key="campaign_form", clear_on_submit=True):
@@ -885,9 +1268,21 @@ if st.session_state.pending_topic:
     topic_val = st.session_state.pending_topic
     _display = st.session_state.get("display_topic", topic_val)
     st.session_state.pending_topic = ""   # consume it
+    # Parse uploaded_document and reference_url from enriched payload for poster use
+    import json as _json_parse
+    _uploaded_doc_for_poster = ""
+    _ref_url_for_poster = ""
+    try:
+        _parsed = _json_parse.loads(topic_val)
+        _uploaded_doc_for_poster = _parsed.get("uploaded_document", "")
+        _ref_url_for_poster      = _parsed.get("reference_url", "")
+    except Exception:
+        pass
     st.session_state.update(
         topic=_display, pipeline_step=1, brief_ready=False,
-        final_brief="", step_outputs={}, analytics={}, chat_messages=[])
+        final_brief="", step_outputs={}, analytics={}, chat_messages=[],
+        uploaded_document=_uploaded_doc_for_poster,
+        reference_url=_ref_url_for_poster)
     st.markdown(
         f"<p style='font-family:JetBrains Mono,monospace;font-size:.85rem;"
         f"color:#718096;margin-top:.7rem'>Launching pipeline for: "
